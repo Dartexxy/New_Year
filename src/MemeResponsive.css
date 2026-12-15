@@ -1,0 +1,190 @@
+/* The meme screen alone gets a wider canvas; other chapter widths stay unchanged. */
+.experience .screen-frame.meme-screen-frame {
+  width: min(1500px, 100%);
+  min-width: 0;
+}
+
+.meme-exhibition,
+.meme-wall,
+.meme-exhibit-card,
+.meme-art,
+.meme-card-heading,
+.meme-caption {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.meme-exhibition {
+  container-type: inline-size;
+}
+
+.meme-wall {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(230px, auto);
+  grid-auto-flow: row;
+}
+
+.meme-wall > .meme-exhibit-card {
+  grid-column: auto;
+  grid-row: auto;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.meme-wall > .meme-exhibit-card.size-wide {
+  grid-column: span 2;
+}
+
+.meme-wall > .meme-exhibit-card.size-full {
+  grid-column: 1 / -1;
+}
+
+.meme-exhibit-card h2,
+.meme-exhibit-card p,
+.meme-exhibit-card span,
+.meme-exhibit-card strong,
+.meme-exhibit-card blockquote {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.meme-exhibit-card .meme-art {
+  width: 100%;
+  max-width: 100%;
+}
+
+.meme-exhibit-card .meme-optional-image {
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.meme-exhibit-card .code-art pre {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meme-exhibit-card .incident-border {
+  padding-right: 64px;
+  padding-bottom: 48px;
+}
+
+.meme-exhibit-card .resolved-stamp,
+.meme-exhibit-card .unverified-stamp {
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  white-space: normal;
+  text-align: center;
+}
+
+.meme-exhibit-card .history-art {
+  min-height: 180px;
+  padding-bottom: 46px;
+}
+
+.meme-exhibit-card .rail-art {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.meme-exhibit-card .rail-value {
+  min-width: 0;
+  padding-inline: 5px;
+}
+
+.meme-exhibit-card .rail-value strong {
+  font-size: clamp(1rem, 3cqi, 2rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.meme-exhibit-card .rail-value span {
+  font-size: clamp(.75rem, 2cqi, .9rem);
+  line-height: 1.35;
+}
+
+@container (min-width: 701px) and (max-width: 1120px) {
+  .meme-wall {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 700px) {
+  .meme-wall {
+	grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meme-wall > .meme-exhibit-card.size-wide,
+  .meme-wall > .meme-exhibit-card.size-full {
+	grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 390px) {
+  .meme-exhibit-card .potato-words {
+	flex-direction: column;
+	gap: 7px;
+	font-size: 1.15rem;
+  }
+
+  .meme-exhibit-card .potato-connector {
+	font-size: 1.45rem;
+  }
+
+  .meme-exhibit-card .word-comparison {
+	flex-direction: column;
+	gap: 4px;
+	white-space: normal;
+	font-size: clamp(1.15rem, 7cqi, 1.65rem);
+  }
+
+  .meme-exhibit-card .debate-art {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+  }
+
+  .meme-exhibit-card .debate-art small {
+	grid-column: 1;
+  }
+
+  .meme-exhibit-card .rail-art {
+	grid-template-columns: minmax(0, 1fr);
+  }
+
+  .meme-exhibit-card .comic-art {
+	align-items: stretch;
+  }
+
+  .meme-exhibit-card .speech-bubble {
+	width: fit-content;
+	max-width: 100%;
+	align-self: flex-start;
+	overflow-wrap: anywhere;
+  }
+
+  .meme-exhibit-card .teen-bubble {
+	align-self: flex-end;
+  }
+
+  .meme-exhibit-card .research-graph {
+	min-width: 0;
+	padding-inline: 20px;
+  }
+
+  .meme-exhibit-card .research-art p {
+	font-size: .88rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .meme-exhibition {
+	padding-inline: 0;
+  }
+}
