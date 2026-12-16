@@ -77,20 +77,30 @@ describe('experience', () => {
 	const memeCards = Array.from(document.querySelectorAll<HTMLElement>('.meme-exhibit-card'))
 	expect(memeCards.map((card) => card.querySelector('.meme-card-heading h2')?.textContent)).toEqual([
 	  'Grule vs. švábka', 'Doručiť vs. doučiť', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
-	  'Perhaps Cow', 'Garáda vs. priekopa', 'Gorila 007', '#JusticeForMilan', 'Slovenský Shinkansen',
-	  'Dutch', 'Accidental C++', 'Trubičkový prach', 'Oci vs. pubertiačka', 'Questionable Memory',
-	  'Ponor – vedecký výskum', 'I love you more',
+	  'Perhaps Cow', 'Garáda vs. Rigol', 'Gorila 007', '#JusticeForMilan', 'Slovenský Shinkansen',
+	  'MANGOES', 'Accidental C++', 'Trubičkový prach', 'Ocko vs. pubertiačka', 'Podozrivá pamäť',
+	  'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'I love you more',
 	])
+	expect(memeCards).toHaveLength(19)
 	expect(memeCards.map((card) => ['size-compact', 'size-standard', 'size-wide', 'size-full'].find((size) => card.classList.contains(size)))).toEqual([
 	  'size-wide', 'size-standard', 'size-standard', 'size-compact', 'size-standard', 'size-compact',
 	  'size-wide', 'size-standard', 'size-standard', 'size-wide', 'size-compact', 'size-wide',
-	  'size-standard', 'size-wide', 'size-wide', 'size-wide', 'size-full',
+	  'size-standard', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
 	])
+	expect(screen.getByText('PODOZRIVÁ AKTIVITA')).toBeInTheDocument()
+	expect(screen.getByText('NÁHODA? NEMYSLÍM SI.')).toBeInTheDocument()
+	expect(screen.getByText('Vyšetrovanie naďalej prebieha.')).toBeInTheDocument()
+	expect(screen.getByText('Kamkoľvek spolu ideme, objaví sa polícia. Jeden z nás je zjavne tajný špión.')).toBeInTheDocument()
+	expect(screen.getByText('Tesla')).toBeInTheDocument()
+	expect(screen.getByText('Toyota')).toBeInTheDocument()
+	expect(document.querySelector('.automotive-option-featured')).toHaveTextContent('Taudi')
+	expect(document.querySelectorAll('.audi-rings i')).toHaveLength(4)
 	expect(screen.getByText('VYRIEŠENÉ')).toBeInTheDocument()
 	expect(screen.getByText('MIMORIADNA SPRÁVA')).toBeInTheDocument()
 	expect(screen.getByText('1692.')).toBeInTheDocument()
 	expect(screen.getByText('Vplyv dennej doby na pravdepodobnosť získania Krakena.')).toBeInTheDocument()
 	expect(screen.getByText('I love you more').closest('article')).toHaveClass('size-full')
+	expect(memeCards.at(-1)).toHaveClass('variant-resolution', 'size-full')
   })
 
   it('continues navigation when playback rejects', async () => {
@@ -100,14 +110,136 @@ describe('experience', () => {
 	await waitFor(() => expect(screen.getByRole('button', { name: 'Hudbu sa nepodarilo prehrať. Skúsiť znova?' })).toBeInTheDocument())
   })
 
-  it('preserves award and meme reveals when moving backward', () => {
+  it('renders six relationship awards followed by the grand prize', () => {
 	render(<App />)
 	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
 	fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
 	for (let i = 0; i < 5; i++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
-	fireEvent.click(screen.getAllByRole('button', { name: 'Otvoriť obálku' })[0])
-	fireEvent.click(screen.getByRole('button', { name: '← Späť' }))
-	fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
-	expect(screen.getByText('Capri-Sun')).toBeInTheDocument()
+	expect(screen.getByText('05 – SLÁVNOSTNÉ ODOVZDÁVANIE')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'Slávnostné odovzdávanie cien za rok 2026!' })).toBeInTheDocument()
+	expect(screen.getByText('O víťazoch rozhodla dvojčlenná porota. Niektoré výsledky môžu byť mierne zaujaté. 😇')).toBeInTheDocument()
+	const awards = Array.from(document.querySelectorAll('.award-grid .award'))
+	expect(awards).toHaveLength(6)
+	expect(awards.map(award => award.querySelector('.award-category')?.textContent)).toEqual([
+	  'Budúca pani učiteľka roka', 'Vývojár roka', 'Sprievodkyňa roka', 'Šofér roka', 'Vynález roka', 'Najkrajšie prekvapenie roka',
+	])
+	expect(awards.map(award => award.querySelector('h2')?.textContent)).toEqual(['Terezka', 'Ja', 'Terezka', 'Ja', 'Bench Blankets™', 'Terezka'])
+	expect(awards.map(award => award.querySelector('.award-description')?.textContent)).toEqual([
+	  'Za výborné študijné výsledky a úspešné zvládnutie mimoriadne neposlušného žiaka. 😛',
+	  'Za vývoj aplikácií pre jedinú, zato najdôležitejšiu používateľku. ❤️',
+	  'Za rozšírenie mojich vedomostí o železničnej doprave.',
+	  'Za pravidelnú prevádzku linky Košice – Orava.',
+	  'Za romantiku nezávislú od vonkajšej teploty.',
+	  'Bez akejkoľvek konkurencie. ❤️',
+	])
+	expect(screen.getByText('Hlavná cena večera').closest('.grand-award')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'My dvaja' })).toBeInTheDocument()
+	expect(screen.getByText('Za najlepší začiatok spoločného príbehu. ❤️')).toBeInTheDocument()
+  })
+
+  it('renders the complete 2027 relationship release notes', () => {
+	render(<App />)
+	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
+	fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
+	for (let i = 0; i < 6; i++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+	expect(screen.getByText('06 — CHANGELOG')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'Vzťah 2027.0' })).toBeInTheDocument()
+	expect(screen.getByText('Vydanie: 1. január 2027')).toBeInTheDocument()
+	expect(screen.getByText('Stable release')).toBeInTheDocument()
+	const sections = Array.from(document.querySelectorAll('.release-grid .release-card'))
+	expect(sections.map(section => section.querySelector('h2')?.textContent)).toEqual(['Nové funkcie', 'Vylepšenia', 'Opravené chyby', 'Známe problémy'])
+	expect(sections).toHaveLength(4)
+	expect(sections[0].querySelectorAll('li')).toHaveLength(5)
+	expect(sections[1].querySelectorAll('li')).toHaveLength(4)
+	expect(sections[2].querySelectorAll('li')).toHaveLength(3)
+	expect(sections[3].querySelectorAll('li')).toHaveLength(4)
+	expect(screen.getByText('WONTFIX').tagName).toBe('CODE')
+	expect(document.querySelector('.breaking')).toHaveTextContent('Breaking changes')
+	expect(screen.getByText('Žiadne. Spätná kompatibilita so všetkými objatiami a pusinkami zachovaná.')).toBeInTheDocument()
+	expect(screen.getByText('Licencia: Doživotná ❤️')).toBeInTheDocument()
+	expect(screen.getByText('Automatické aktualizácie: Povolené')).toBeInTheDocument()
+  })
+
+  it('renders the complete GVD 2027 departure board in the specified order', () => {
+	render(<App />)
+	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
+	fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
+	for (let i = 0; i < 7; i++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+	expect(screen.getByText('07 – CESTOVNÝ PORIADOK')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'ODCHODY / DEPARTURES' })).toBeInTheDocument()
+	expect(screen.getByText('GVD 2027 – Cestovný poriadok našich spoločných zážitkov')).toBeInTheDocument()
+	expect(Array.from(document.querySelectorAll('.board thead th')).map(header => header.textContent)).toEqual(['ODCHOD', 'CIEĽOVÁ STANICA', 'STAV'])
+	const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.board tbody tr'))
+	expect(rows).toHaveLength(15)
+	expect(rows.map(row => [row.cells[0].textContent?.trim(), row.querySelector('.departure-destination strong')?.textContent?.trim(), row.querySelector('.departure-destination span')?.textContent?.trim(), row.cells[2].textContent?.trim()])).toEqual([
+	  ['Marec', '_ _ _ _ _ _ _ _ _ _', 'Narodeninové dobrodružstvo', 'Utajené'],
+	  ['Máj', 'Wolsztyn', 'Parné rušne', 'Plánované'],
+	  ['September', 'Praha', 'Spoločný víkend', 'Plánované'],
+	  ['2027', 'Výlet veteránom', 'Dobrodružstvo na štyroch kolesách', 'Plánované'],
+	  ['2027', 'Taliansko', 'Dobrodružstvo karavanom', 'Zvažované'],
+	  ['2027', 'LEGO', 'Stavba spoločného vláčika', 'Plánované'],
+	  ['2027', 'Popradské pleso', 'Turistika', 'Plánované'],
+	  ['2027', 'Rysy', 'Turistika', 'Plánované'],
+	  ['2027', 'Veľký Choč', 'Turistika', 'Plánované'],
+	  ['2027', 'Kráľova hoľa', 'Turistika', 'Plánované'],
+	  ['2027', 'Kubínska hoľa', 'Turistika', 'Plánované'],
+	  ['Celoročne', 'Košice', 'Spoločné viacdňové návštevy', 'Pravidelný spoj'],
+	  ['Celoročne', 'Železnice', 'Spoločný trainspotting', 'Pravidelný spoj'],
+	  ['Celoročne', 'Lavičky', 'Bench Blankets™', 'V prevádzke'],
+	  ['Priebežne', 'Neznáme destinácie', 'Objavovanie nových miest', 'Otvorené'],
+	])
+	expect(rows[0].querySelector('.mystery-destination')?.textContent).toBe('_ _ _ _ _ _ _ _ _ _')
+	expect(rows[0].querySelector('.mystery-destination')).toHaveClass('mystery-destination')
+	expect(rows[0]).toHaveClass('status-confidential')
+	expect(screen.getByText('🔒 Informácie o utajenom spoji budú zverejnené v deň odchodu.')).toBeInTheDocument()
+	expect(screen.getByText('Mimoriadne spoje môžu byť vypravené na základe spontánnych nápadov. 😛')).toBeInTheDocument()
+	expect(screen.getByText('Cieľová stanica: Ďalšie spoločné spomienky ❤️')).toBeInTheDocument()
+  })
+
+  it('renders the complete personal letter verbatim with the declaration last', () => {
+	render(<App />)
+	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
+	fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
+	for (let i = 0; i < 8; i++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+	expect(screen.getByText('08 – OSOBNÁ SPRÁVA')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'Pre jedinú Ňufinku na svete ❤️' })).toBeInTheDocument()
+	expect(document.querySelector('.personal-content')).toContainElement(document.querySelector('.personal h1'))
+	expect(document.querySelector('.personal-content')).toContainElement(document.querySelector('.letter'))
+	expect(Array.from(document.querySelectorAll('.letter p')).map(paragraph => paragraph.textContent)).toEqual([
+	  'Keď som si pri tvorbe tejto aplikácie spätne prechádzal všetky naše spoločné zážitky, až ma prekvapilo, koľko krásnych spomienok sme si za tých pár mesiacov stihli vytvoriť.',
+	  'Ale vieš, čo si na tom všetkom cením najviac? Že nepotrebujeme byť na žiadnom výnimočnom mieste ani robiť nič výnimočné, aby mi bolo s Tebou krásne. Stačí mi aj sedieť s Tebou na lavičke, rozprávať sa, smiať sa na úplných hlúpostiach alebo Ťa len tak držať v objatí. ❤️',
+	  'Ďakujem Ti za to, že pri Tebe môžem byť sám sebou. Za to, že sa so mnou delíš o svoje radosti, starosti, záľuby aj sny. Za to, že sa zaujímaš o tie moje. A za všetky tie malé prejavy lásky a starostlivosti, ktoré možno ani sama nevnímaš ako niečo výnimočné, ale pre mňa znamenajú veľmi veľa.',
+	  'Som nesmierne rád, že som Ti v ten septembrový deň napísal. Keby som vtedy vedel, koľko radosti mi prinesieš do života, ani na sekundu by som nezaváhal.',
+	  'Do nového roka si neprajem, aby bol každý náš spoločný deň dokonalý. Prajem si, aby sme sa aj naďalej vedeli spolu smiať, rozprávať sa o všetkom, čo máme na srdci, byť si navzájom oporou a tešiť sa aj z tých najobyčajnejších chvíľ.',
+	  'Pretože zo všetkých tých krásnych vecí, ktoré nás v roku 2027 čakajú, sa najviac teším na to, že ich budem môcť prežívať s Tebou.',
+	  'Ďakujem Ti, že si sa stala súčasťou môjho života. A že aj ja môžem byť súčasťou toho Tvojho.',
+	  'Ľúbim Ťa, Ňufi ❤️',
+	])
+	expect(document.querySelector('.letter-final')).toBe(document.querySelector('.letter')?.lastElementChild)
+	expect(screen.getByRole('button', { name: 'Ďalej →' })).toBeInTheDocument()
+  })
+
+  it('renders the New Year finale and replays the application on request', () => {
+	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
+	const canvasContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+	try {
+	  render(<App />)
+	  fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
+	  for (let index = 0; index < 9; index++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+
+	  expect(screen.getByText('09 – NOVÝ ROK')).toBeInTheDocument()
+	  expect(screen.getByRole('heading', { name: 'Šťastný nový rok, Ňufi ❤️' })).toBeInTheDocument()
+	  expect(screen.getByText('2027')).toBeInTheDocument()
+	  expect(screen.getByText('Náš príbeh pokračuje.')).toBeInTheDocument()
+	  expect(screen.getByRole('button', { name: 'Prehrať odznova' })).toBeInTheDocument()
+	  expect(screen.getByLabelText('Kapitola 10 z 10')).toHaveTextContent('10 / 10')
+	  expect(document.querySelector('.fireworks-canvas')).toHaveAttribute('aria-hidden', 'true')
+
+	  fireEvent.click(screen.getByRole('button', { name: 'Prehrať odznova' }))
+	  expect(screen.getByRole('heading', { name: '2026' })).toBeInTheDocument()
+	  expect(document.querySelector('.fireworks-canvas')).not.toBeInTheDocument()
+	} finally {
+	  canvasContext.mockRestore()
+	}
   })
 })

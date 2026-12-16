@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { RefObject } from 'react'
 import ChapterHeading from './ChapterHeading'
 
-type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'code' | 'cereal' | 'comic' | 'history' | 'research' | 'resolution'
+type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'code' | 'cereal' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
 type MemeEntry = {
   id: string
   title: string
@@ -15,6 +15,7 @@ type MemeEntry = {
     words?: string[]
     headline?: string
     values?: { value: string; label: string }[]
+    options?: { make: string; icon: string }[]
     quote?: string
     lines?: string[]
     code?: string
@@ -38,6 +39,8 @@ const memes: MemeEntry[] = [
   { id: 'oci-pubertiačka', title: 'Ocko vs. pubertiačka', icon: '😤', caption: 'Ešči odvravac to budze!', variant: 'comic', size: 'wide', content: { words: ['„Do izby a učic še!“', '„Ňe!“'] } },
   { id: 'questionable-memory', title: 'Podozrivá pamäť', icon: '🧙', caption: 'Dôveryhodnosť zdroja: Otázna.', variant: 'history', size: 'wide', content: { headline: 'Salem Witch Hunt', values: [{ value: '1692.', label: '' }], lines: ['„Ňe, to som si pamätal samozrejme 😇“', '„Ja neklamem, ja len nehovorím pravdu“'] } },
   { id: 'ponor-research', title: 'Ponor – vedecký výskum', icon: '📊', caption: 'Dvaja autisti hľadajú optimálny čas, kedy hrať Ponor.', variant: 'research', size: 'wide', content: { headline: 'Predmet výskumu', lines: ['Vplyv dennej doby na pravdepodobnosť získania Krakena.', '2', 'Najlepšie hrať v strede dňa 👍'] } },
+  { id: 'police-escort', title: 'Policajný sprievod', icon: '🚔', caption: 'Kamkoľvek spolu ideme, objaví sa polícia. Jeden z nás je zjavne tajný špión.', variant: 'police', size: 'wide', content: { headline: 'PODOZRIVÁ AKTIVITA', lines: ['NÁHODA? NEMYSLÍM SI.', 'Vyšetrovanie naďalej prebieha.'] } },
+  { id: 'taudi', title: 'Taudi', icon: '🚘', caption: 'Keď sa tvoje meno začína na T, ale Audi je Audi.', variant: 'automotive', size: 'wide', content: { options: [{ make: 'Tesla', icon: '💀' }, { make: 'Toyota', icon: '🥺' }, { make: 'Taudi', icon: '❤️' }] } },
   { id: 'i-love-you-more', title: 'I love you more', icon: '❤️', caption: 'Spor, ktorý sa dodnes nepodarilo vyriešiť.', variant: 'resolution', size: 'full', content: { lines: ['Stav k 31.12.2026: Spor naďalej prebieha', 'Predpokladaný termín vyriešenia: Nikdy ❤️'] } },
 ]
 
@@ -69,6 +72,8 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'comic': return <div className='meme-art comic-art'><div className='speech-bubble dad-bubble'><span aria-hidden='true'>😤</span>{content?.words?.[0]}</div><div className='speech-bubble teen-bubble'><span aria-hidden='true'>😠</span>{content?.words?.[1]}</div></div>
 	case 'history': return <div className='meme-art history-art'><span className='history-heading'>{content?.headline}</span><strong className='history-year'>{content?.values?.[0]?.value}</strong>{content?.lines?.map(line => <p key={line}>{line}</p>)}<span className='unverified-stamp'>NEOVERENÉ</span></div>
 	case 'research': return <div className='meme-art research-art'><span className='art-label'>VEDECKÝ VÝSKUM · PONOR</span><div className='research-graph' aria-hidden='true'><i/><i/><i/><i/><i/><span>🦑</span></div>{content?.lines?.map((line, index) => <p key={line}><strong>{index === 0 ? content.headline : index === 1 ? 'Počet výskumníkov' : 'Záver výskumu'}:</strong> {line}</p>)}</div>
+	case 'police': return <div className='meme-art police-art'><strong>{content?.headline}</strong><div className='police-cars' aria-hidden='true'><span>🚓</span><i/><span>🚗</span></div><b>{content?.lines?.[0]}</b><small>{content?.lines?.[1]}</small></div>
+	case 'automotive': return <div className='meme-art automotive-art'><div className='automotive-options'>{content?.options?.map(option => <div key={option.make} className={`automotive-option${option.make === 'Taudi' ? ' automotive-option-featured' : ''}`}><span>{option.make}</span><b>{option.icon}</b>{option.make === 'Taudi' && <span className='audi-rings' aria-hidden='true'><i/><i/><i/><i/></span>}</div>)}</div></div>
 	case 'resolution': return <div className='meme-art resolution-art'><span className='resolution-seal' aria-hidden='true'>❤️</span>{content?.lines?.map(line => <p key={line}>{line}</p>)}</div>
   }
 }

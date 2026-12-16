@@ -17,15 +17,14 @@ import WelcomeScreen from './screens/WelcomeScreen'
 export default function App(){
  const [phase,setPhase]=useState<'intro'|'active'>('intro')
  const [screen,setScreen]=useState(0)
- const [revealedAwards,setRevealedAwards]=useState<Set<number>>(()=>new Set())
  const [audioState,setAudioState]=useState<'idle'|'loading'|'playing'|'paused'|'error'>('idle')
  const audio=useRef<HTMLAudioElement>(null)
  const heading=useRef<HTMLHeadingElement>(null)
- useEffect(()=>{if(audio.current) audio.current.volume=0.5},[])
+ useEffect(()=>{if(audio.current) audio.current.volume=0.3},[])
  useEffect(()=>{if(phase==='active'){window.scrollTo({top:0});heading.current?.focus({preventScroll:true})}},[screen,phase])
  async function start(){setPhase('active');setAudioState('loading');try{await audio.current?.play();setAudioState('playing')}catch{setAudioState('error')}}
  async function toggle(){const el=audio.current;if(!el)return;if(!el.paused){el.pause();setAudioState('paused')}else{setAudioState('loading');try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}
- async function replay(){const el=audio.current;setRevealedAwards(new Set());setScreen(0);setPhase('active');if(el){el.currentTime=0;try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}
+ async function replay(){const el=audio.current;setScreen(0);setPhase('active');if(el){el.currentTime=0;try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}
  useEffect(()=>{function key(e:KeyboardEvent){if(phase!=='active'||(e.target as HTMLElement)?.closest('button,a,input'))return;if(e.key==='ArrowRight')setScreen(s=>Math.min(s+1,9));if(e.key==='ArrowLeft')setScreen(s=>Math.max(s-1,0))}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[phase])
  const next=()=>setScreen(s=>Math.min(s+1,9));const back=()=>setScreen(s=>Math.max(s-1,0))
  const screenView=()=>{
@@ -36,7 +35,7 @@ export default function App(){
    case 2:return <NumbersScreen {...props}/>
    case 3:return <AdventuresScreen {...props}/>
    case 4:return <MemesScreen {...props}/>
-   case 5:return <AwardsScreen {...props} revealed={revealedAwards} onReveal={index=>setRevealedAwards(value=>new Set(value).add(index))}/>
+   case 5:return <AwardsScreen {...props}/>
    case 6:return <ReleaseScreen {...props}/>
    case 7:return <DeparturesScreen {...props}/>
    case 8:return <PersonalScreen {...props}/>
