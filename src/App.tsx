@@ -20,7 +20,7 @@ export default function App(){
  const [audioState,setAudioState]=useState<'idle'|'loading'|'playing'|'paused'|'error'>('idle')
  const audio=useRef<HTMLAudioElement>(null)
  const heading=useRef<HTMLHeadingElement>(null)
- useEffect(()=>{if(audio.current) audio.current.volume=0.3},[])
+ useEffect(()=>{if(audio.current) audio.current.volume=0.5},[])
  useEffect(()=>{if(phase==='active'){window.scrollTo({top:0});heading.current?.focus({preventScroll:true})}},[screen,phase])
  async function start(){setPhase('active');setAudioState('loading');try{await audio.current?.play();setAudioState('playing')}catch{setAudioState('error')}}
  async function toggle(){const el=audio.current;if(!el)return;if(!el.paused){el.pause();setAudioState('paused')}else{setAudioState('loading');try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}
