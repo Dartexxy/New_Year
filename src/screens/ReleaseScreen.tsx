@@ -32,7 +32,7 @@ const releaseNotes: ReleaseNotes = {
     title: 'Nové funkcie',
     icon: 'plus-circle',
     tone: 'mint',
-    items: [{ text: 'Podpora viacdňových návštev' }, { text: 'Kooperatívny LEGO režim' }, { text: 'Spoločné fotografické expedície' }, { text: 'Rozšírený katalóg spoločných výletov' }],
+    items: [{ text: 'Podpora viacdňových návštev' }, { text: 'Spoločné fotografické expedície' }, { text: 'Rozšírený katalóg spoločných výletov' }],
   },
   {
     id: 'improvements',
@@ -53,7 +53,7 @@ const releaseNotes: ReleaseNotes = {
     title: 'Známe problémy',
     icon: 'warning-triangle',
     tone: 'amber',
-    items: [{ text: 'Nedeterministické príchody vlakov ZSSK' }, { text: 'Príliš rýchle plynutie času, keď sme spolu' }, { text: 'Chýbanie si medzi návštevami' }, { text: 'Nečakané aplikácie od priateľa', code: 'WONTFIX' }],
+    items: [{ text: 'Nedeterministické príchody vlakov ZSSK' }, { text: 'Príliš rýchle plynutie času, keď sme spolu' }, { text: 'Chýbanie si medzi návštevami' }, { text: 'Nečakané aplikácie od frajera', code: 'WONTFIX' }],
   },
   ],
   breakingChanges: {

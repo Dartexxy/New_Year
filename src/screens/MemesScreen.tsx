@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { RefObject } from 'react'
 import ChapterHeading from './ChapterHeading'
 
-type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'code' | 'cereal' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
+type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
 type MemeEntry = {
   id: string
   title: string
@@ -30,12 +30,13 @@ const memes: MemeEntry[] = [
   { id: 'snowball-gate', title: 'Snowball-gate', icon: '❄️', caption: 'Nečakaný útok, ktorý posunul náš vzťah vpred.', variant: 'news', size: 'standard', content: { headline: 'MIMORIADNA SPRÁVA' } },
   { id: 'perhaps-cow', title: 'Perhaps Cow', icon: '🐄', caption: 'Perhaps', variant: 'minimal', size: 'compact', image: { src: `${import.meta.env.BASE_URL}photos/perhaps-cow.jpg`, alt: 'Perhaps Cow' } },
   { id: 'garada-priekopa', title: 'Garáda vs. Rigol', icon: '🕳️', caption: 'Jazykovedný spor, ktorý rozdelil Slovensko.', variant: 'debate', size: 'wide', content: { words: ['Garáda', 'Rigol'] } },
+  { id: 'dzaba', title: 'Džaba', icon: '🗣️', caption: 'Kedz še chceš ošalic, pridz do Košicoch.', variant: 'vocabulary', size: 'standard' },
+  { id: 'pohutor-sebe', title: 'Pohutor šebe', icon: '🗣️', caption: 'Keď má Oravská strana vzťahu iný názor.', variant: 'vocabulary', size: 'standard' },
   { id: 'gorila-007', title: 'Gorila 007', icon: '🦍', caption: 'Špeciálny rušeň', variant: 'spy', size: 'standard', image: { src: `${import.meta.env.BASE_URL}photos/gorilla-007.png`, alt: 'Gorila 007' } },
   { id: 'justice-for-milan', title: '#JusticeForMilan', icon: '🧳', caption: 'Kufor, ktorému boli odobraté doklady.', variant: 'protest', size: 'standard' },
   { id: 'slovensky-shinkansen', title: 'Slovenský Shinkansen', icon: '🚄', caption: 'Mešká 46 minút, ale o 20 minút rýchlejšie.', variant: 'rail', size: 'wide', content: { values: [{ value: '−20 min', label: 'Nový cestovný poriadok' }, { value: '+46 min', label: 'Realita' }] } },
   { id: 'dutch', title: 'MANGOES', icon: '🥭', caption: 'Have some faith, will you?', variant: 'western', size: 'compact' },
   { id: 'accidental-cpp', title: 'Accidental C++', icon: '💻', caption: 'Snaha sa cení 😊', variant: 'code', size: 'wide', content: { code: '// Nice try, babe.\nreturn uno.reverse();' } },
-  { id: 'trubickovy-prach', title: 'Trubičkový prach', icon: '🥣', caption: 'Podávame s mliekom a lyžičkou.', variant: 'cereal', size: 'standard' },
   { id: 'oci-pubertiačka', title: 'Ocko vs. pubertiačka', icon: '😤', caption: 'Ešči odvravac to budze!', variant: 'comic', size: 'wide', content: { words: ['„Do izby a učic še!“', '„Ňe!“'] } },
   { id: 'questionable-memory', title: 'Podozrivá pamäť', icon: '🧙', caption: 'Dôveryhodnosť zdroja: Otázna.', variant: 'history', size: 'wide', content: { headline: 'Salem Witch Hunt', values: [{ value: '1692.', label: '' }], lines: ['„Ňe, to som si pamätal samozrejme 😇“', '„Ja neklamem, ja len nehovorím pravdu“'] } },
   { id: 'ponor-research', title: 'Ponor – vedecký výskum', icon: '📊', caption: 'Dvaja autisti hľadajú optimálny čas, kedy hrať Ponor.', variant: 'research', size: 'wide', content: { headline: 'Predmet výskumu', lines: ['Vplyv dennej doby na pravdepodobnosť získania Krakena.', '2', 'Najlepšie hrať v strede dňa 👍'] } },
@@ -63,12 +64,12 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'news': return <div className='meme-art snow-news-art'><span className='snowflake snowflake-one' aria-hidden='true'>❄</span><span className='snowflake snowflake-two' aria-hidden='true'>❄</span><span className='snowflake snowflake-three' aria-hidden='true'>❄</span><strong>{content?.headline}</strong><span className='news-ticker'>SNOWBALL-GATE · ŽIVÉ SPRÁVY</span></div>
 	case 'minimal': return <div className='meme-art cow-art'><span className='cow-emoji' aria-hidden='true'>🐄</span><OptionalMemeImage image={meme.image} className='meme-optional-image' /></div>
 	case 'debate': return <div className='meme-art debate-art'><span>{content?.words?.[0]}</span><b>VS.</b><span>{content?.words?.[1]}</span><small>PRIAMY PRENOS · JAZYKOVEDNÝ SÚBOJ</small></div>
-	case 'spy': return <div className='meme-art spy-art'><div className='spy-fallback'><span className='spy-number'>007</span><span className='spy-gorilla' aria-hidden='true'>🦍</span><strong>LICENSED<br/>TO APE</strong><small>A VERY SERIOUS SPY FILM</small></div><OptionalMemeImage image={meme.image} className='meme-optional-image' /></div>
+	case 'vocabulary': return <div className='meme-art vocabulary-art'><span className='art-label'>Slovník cudzích slov</span><strong>{meme.title}</strong><span>Výraz overený v praxi</span></div>
+	case 'spy': return <div className='meme-art spy-art'><div className='spy-fallback'><span className='spy-gorilla' aria-hidden='true'>🦍</span><strong>LICENSED<br/>TO APE</strong><small>A VERY SERIOUS SPY FILM</small></div><OptionalMemeImage image={meme.image} className='meme-optional-image' /><span className='spy-number'>007</span></div>
 	case 'protest': return <div className='meme-art protest-art'><span className='protest-suitcase' aria-hidden='true'>🧳</span><strong>#JusticeForMilan</strong><span>SPRAVODLIVOSŤ PRE MILANA</span></div>
 	case 'rail': return <div className='meme-art rail-art'>{content?.values?.map(item => <div className='rail-value' key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
 	case 'western': return <div className='meme-art western-art'><span className='western-icons' aria-hidden='true'>🤠</span><blockquote>I have a PLAN.</blockquote></div>
 	case 'code': return <div className='meme-art code-art'><div className='code-toolbar'><span>● ● ●</span><span>main.cpp</span><b>A</b></div><pre><code><span className='code-comment'>{codeComment}</span>{'\n'}<span className='code-keyword'>{codeStatement?.split(' ')[0]}</span> {codeStatement?.split(' ').slice(1).join(' ')}<i aria-hidden='true' /></code></pre></div>
-	case 'cereal': return <div className='meme-art cereal-art'><span className='cereal-burst'>NOVINKA!</span><span className='cereal-bowl' aria-hidden='true'>🥣</span><strong>TRUBIČKOVÝ<br/>PRACH</strong><span>RAŇAJKY ŠAMPIÓNOV</span></div>
 	case 'comic': return <div className='meme-art comic-art'><div className='speech-bubble dad-bubble'><span aria-hidden='true'>😤</span>{content?.words?.[0]}</div><div className='speech-bubble teen-bubble'><span aria-hidden='true'>😠</span>{content?.words?.[1]}</div></div>
 	case 'history': return <div className='meme-art history-art'><span className='history-heading'>{content?.headline}</span><strong className='history-year'>{content?.values?.[0]?.value}</strong>{content?.lines?.map(line => <p key={line}>{line}</p>)}<span className='unverified-stamp'>NEOVERENÉ</span></div>
 	case 'research': return <div className='meme-art research-art'><span className='art-label'>VEDECKÝ VÝSKUM · PONOR</span><div className='research-graph' aria-hidden='true'><i/><i/><i/><i/><i/><span>🦑</span></div>{content?.lines?.map((line, index) => <p key={line}><strong>{index === 0 ? content.headline : index === 1 ? 'Počet výskumníkov' : 'Záver výskumu'}:</strong> {line}</p>)}</div>

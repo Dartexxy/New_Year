@@ -16,11 +16,13 @@ const adventures: Adventure[] = [
   { id: 'cutkovska-valley', icon: '❤️', title: 'Čutkovská dolina', description: 'Miesto, kde sme sa stali párom. ❤️', emphasis: 'milestone' },
   { id: 'bziny-bus-stop', icon: '🚏', title: 'Bziny – autobusová zastávka', description: 'Miesto mnohých lúčení, ale aj nášho prvého bozku. ❤️', emphasis: 'milestone' },
   { id: 'zilina', icon: '🚆', title: 'Žilina', description: 'Prvé spoločné sledovanie vlakov a premiéra diek na lavičke.' },
+  { id: 'ruzomberska-kalvaria', icon: '⛪', title: 'Ružomberská kalvária', description: 'Krásny výhľad na Mondi SCP. Must see atrakcia. 😄' },
   { id: 'liptovsky-mikulas', icon: '🏛️', title: 'Liptovský Mikuláš', description: 'Návšteva múzea a spoločné chvíle na vyhliadke.' },
   { id: 'hrebienok', icon: '❄️', title: 'Hrebienok', description: 'Ľadový dóm a prechádzka k Rainerovej chate.' },
   { id: 'povazska-tepla', icon: '🚂', title: 'Považská Teplá', description: 'Prekvapenie v podobe šiestich vlakov, medzi ktorými nechýbala ani Laminátka.' },
   { id: 'cafes', icon: '☕', title: 'Kaviarne', description: 'Partie kariet a hodiny príjemných rozhovorov.' },
   { id: 'kosice', icon: '🎡', title: 'Košice', description: 'Vianočné trhy a Košické oko.' },
+  { id: 'ruzinsky-viadukt', icon: '🚆', title: 'Trainspotting pri Ružínskom viadukte', description: 'Spoločné sledovanie vlakov pri viadukte.' },
 ]
 
 type AdventuresScreenProps = { headingRef: RefObject<HTMLHeadingElement | null> }

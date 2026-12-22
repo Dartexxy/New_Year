@@ -188,3 +188,81 @@
 	padding-inline: 0;
   }
 }
+
+@media (max-width: 900px) {
+  .welcome {
+	isolation: isolate;
+  }
+
+  .welcome > :not(.orb) {
+	position: relative;
+	z-index: 1;
+  }
+
+  .welcome .orb {
+	z-index: -1;
+	pointer-events: none;
+  }
+
+  .welcome .orb-a {
+	width: 120px;
+	height: 120px;
+	top: -50px;
+	right: -95px;
+  }
+
+  .welcome .orb-b {
+	width: 90px;
+	height: 90px;
+	bottom: -40px;
+	left: -55px;
+  }
+}
+
+.variant-vocabulary {
+  --paper: #fff4d8;
+  rotate: -.3deg;
+}
+
+.vocabulary-art {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px dashed #7e6043;
+  background: #fff9e9;
+  text-align: center;
+}
+
+.vocabulary-art strong {
+  color: #4f385e;
+  font-size: clamp(1.3rem, 5cqi, 2rem);
+  line-height: 1.1;
+}
+
+.vocabulary-art span:last-child {
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  opacity: .72;
+  text-transform: uppercase;
+}
+
+.meme-exhibit-card .playing-cards-art {
+  min-height: 190px;
+  padding-bottom: 38px;
+}
+
+.meme-exhibit-card .playing-cards-art .art-label {
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(40, 54, 44, .92);
+}
+
+.meme-exhibit-card .spy-number {
+  z-index: 2;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(9, 10, 13, .86);
+}

@@ -19,6 +19,7 @@ const departureBoard = {
     { id: 'birthday-adventure', period: 'Marec', destination: '_ _ _ _ _ _ _ _ _ _', description: 'Narodeninové dobrodružstvo', status: 'confidential' },
     { id: 'wolsztyn', period: 'Máj', destination: 'Wolsztyn', description: 'Parné rušne', status: 'planned' },
     { id: 'prague', period: 'September', destination: 'Praha', description: 'Spoločný víkend', status: 'planned' },
+    { id: 'autosalon-bratislava', period: 'September', destination: 'Autosalón v Bratislave', description: '„Aj na tvojich záľubách záleží“', status: 'planned' },
     { id: 'vintage-car-trip', period: '2027', destination: 'Výlet veteránom', description: 'Dobrodružstvo na štyroch kolesách', status: 'planned' },
     { id: 'italy-caravan', period: '2027', destination: 'Taliansko', description: 'Dobrodružstvo karavanom', status: 'considered' },
     { id: 'lego-train', period: '2027', destination: 'LEGO', description: 'Stavba spoločného vláčika', status: 'planned' },

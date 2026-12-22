@@ -43,7 +43,9 @@ describe('experience', () => {
 	  'Capri-Sun diplomatický incident',
 	  'Momentov, kedy som oľutoval, že som ti napísal',
 	])
-	expect(screen.getByText('Zdroj: Úplne vymyslená štatistika. 😄')).toBeInTheDocument()
+	expect(screen.getByText('Zdroj: Úplne vymyslená štatistika 😄')).toBeInTheDocument()
+	expect(document.querySelector('.stat-pink strong')).toHaveTextContent('2+1')
+	expect(screen.getByText('+1 kytica ružových tulipánov, ktorá sa medzi ruže infiltrovala.')).toBeInTheDocument()
 	expect(screen.getByText('Od 3. septembra sme nevynechali ani jeden deň. ❤️')).toBeInTheDocument()
   })
 
@@ -55,12 +57,15 @@ describe('experience', () => {
 	expect(screen.getByText('03 – DOBRODRUŽSTVÁ')).toBeInTheDocument()
 	expect(screen.getByRole('heading', { name: 'Naša mapa momentov' })).toBeInTheDocument()
 	expect(Array.from(document.querySelectorAll('.memory-card h2')).map((title) => title.textContent)).toEqual([
-	  'Šútovský vodopád', 'Butkov', 'Žilina', 'Čutkovská dolina', 'Bziny – autobusová zastávka',
-	  'Liptovský Mikuláš', 'Hrebienok', 'Považská Teplá', 'Kaviarne', 'Košice',
-	])
+		'Šútovský vodopád', 'Butkov', 'Čutkovská dolina', 'Bziny – autobusová zastávka', 'Žilina',
+		'Liptovský Mikuláš', 'Hrebienok', 'Považská Teplá', 'Kaviarne', 'Košice',
+		'Ružomberská kalvária', 'Trainspotting na Ružínskom viadukte',
+	  ])
 	expect(screen.getByText('Miesto, kde sme sa prvýkrát stretli. ❤️')).toBeInTheDocument()
 	expect(screen.getByText('Miesto, kde sme sa stali párom. ❤️')).toBeInTheDocument()
 	expect(screen.getByText('Miesto mnohých lúčení, ale aj nášho prvého bozku. ❤️')).toBeInTheDocument()
+	expect(screen.getByText('„Krásny“ výhľad na Mondi SCP – priemysel ako panoráma. 😄')).toBeInTheDocument()
+	expect(screen.getByText('Spoločné sledovanie vlakov na viadukte.')).toBeInTheDocument()
 	const lastMemory = document.querySelector('.memory-card:last-child')
 	const closing = screen.getByText('A to sme ešte len začali...')
 	expect(lastMemory!.compareDocumentPosition(closing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -76,17 +81,20 @@ describe('experience', () => {
 	expect(document.querySelector('.meme-intro')).toBeInTheDocument()
 	const memeCards = Array.from(document.querySelectorAll<HTMLElement>('.meme-exhibit-card'))
 	expect(memeCards.map((card) => card.querySelector('.meme-card-heading h2')?.textContent)).toEqual([
-	  'Grule vs. švábka', 'Doručiť vs. doučiť', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
-	  'Perhaps Cow', 'Garáda vs. Rigol', 'Gorila 007', '#JusticeForMilan', 'Slovenský Shinkansen',
-	  'MANGOES', 'Accidental C++', 'Trubičkový prach', 'Ocko vs. pubertiačka', 'Podozrivá pamäť',
-	  'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'I love you more',
-	])
-	expect(memeCards).toHaveLength(19)
+		'Grule vs. švábka', 'Doručiť vs. doučiť', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
+		'Perhaps Cow', 'Garáda vs. Rigol', 'Džaba', 'Pohutor šebe', 'Gorila 007',
+		'#JusticeForMilan', 'Slovenský Shinkansen', 'MANGOES', 'Accidental C++', 'Ocko vs. pubertiačka',
+		'Podozrivá pamäť', 'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'I love you more',
+	  ])
+	expect(memeCards).toHaveLength(20)
 	expect(memeCards.map((card) => ['size-compact', 'size-standard', 'size-wide', 'size-full'].find((size) => card.classList.contains(size)))).toEqual([
-	  'size-wide', 'size-standard', 'size-standard', 'size-compact', 'size-standard', 'size-compact',
-	  'size-wide', 'size-standard', 'size-standard', 'size-wide', 'size-compact', 'size-wide',
-	  'size-standard', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
-	])
+		'size-wide', 'size-standard', 'size-standard', 'size-compact', 'size-standard', 'size-compact',
+		'size-wide', 'size-standard', 'size-standard', 'size-standard', 'size-standard', 'size-wide',
+		'size-compact', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
+	  ])
+	expect(screen.queryByText('Trubičkový prach')).not.toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'Džaba' })).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'Pohutor šebe' })).toBeInTheDocument()
 	expect(screen.getByText('PODOZRIVÁ AKTIVITA')).toBeInTheDocument()
 	expect(screen.getByText('NÁHODA? NEMYSLÍM SI.')).toBeInTheDocument()
 	expect(screen.getByText('Vyšetrovanie naďalej prebieha.')).toBeInTheDocument()
@@ -149,7 +157,9 @@ describe('experience', () => {
 	const sections = Array.from(document.querySelectorAll('.release-grid .release-card'))
 	expect(sections.map(section => section.querySelector('h2')?.textContent)).toEqual(['Nové funkcie', 'Vylepšenia', 'Opravené chyby', 'Známe problémy'])
 	expect(sections).toHaveLength(4)
-	expect(sections[0].querySelectorAll('li')).toHaveLength(5)
+	expect(sections[0].querySelectorAll('li')).toHaveLength(3)
+	expect(screen.queryByText('Kooperatívny LEGO režim')).not.toBeInTheDocument()
+	expect(sections[3]).toHaveTextContent('Neočakávané aplikácie od frajera')
 	expect(sections[1].querySelectorAll('li')).toHaveLength(4)
 	expect(sections[2].querySelectorAll('li')).toHaveLength(3)
 	expect(sections[3].querySelectorAll('li')).toHaveLength(4)
@@ -170,12 +180,13 @@ describe('experience', () => {
 	expect(screen.getByText('GVD 2027 – Cestovný poriadok našich spoločných zážitkov')).toBeInTheDocument()
 	expect(Array.from(document.querySelectorAll('.board thead th')).map(header => header.textContent)).toEqual(['ODCHOD', 'CIEĽOVÁ STANICA', 'STAV'])
 	const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.board tbody tr'))
-	expect(rows).toHaveLength(15)
+	expect(rows).toHaveLength(16)
 	expect(rows.map(row => [row.cells[0].textContent?.trim(), row.querySelector('.departure-destination strong')?.textContent?.trim(), row.querySelector('.departure-destination span')?.textContent?.trim(), row.cells[2].textContent?.trim()])).toEqual([
-	  ['Marec', '_ _ _ _ _ _ _ _ _ _', 'Narodeninové dobrodružstvo', 'Utajené'],
-	  ['Máj', 'Wolsztyn', 'Parné rušne', 'Plánované'],
-	  ['September', 'Praha', 'Spoločný víkend', 'Plánované'],
-	  ['2027', 'Výlet veteránom', 'Dobrodružstvo na štyroch kolesách', 'Plánované'],
+		['Marec', '_ _ _ _ _ _ _ _ _ _', 'Narodeninové dobrodružstvo', 'Utajené'],
+		['Máj', 'Wolsztyn', 'Parné rušne', 'Plánované'],
+		['September', 'Praha', 'Spoločný víkend', 'Plánované'],
+		['September', 'Autosalón v Bratislave', 'Spoločná návšteva autosalónu', 'Plánované'],
+		['2027', 'Výlet veteránom', 'Dobrodružstvo na štyroch kolesách', 'Plánované'],
 	  ['2027', 'Taliansko', 'Dobrodružstvo karavanom', 'Zvažované'],
 	  ['2027', 'LEGO', 'Stavba spoločného vláčika', 'Plánované'],
 	  ['2027', 'Popradské pleso', 'Turistika', 'Plánované'],
@@ -185,7 +196,7 @@ describe('experience', () => {
 	  ['2027', 'Kubínska hoľa', 'Turistika', 'Plánované'],
 	  ['Celoročne', 'Košice', 'Spoločné viacdňové návštevy', 'Pravidelný spoj'],
 	  ['Celoročne', 'Železnice', 'Spoločný trainspotting', 'Pravidelný spoj'],
-	  ['Celoročne', 'Lavičky', 'Bench Blankets™', 'V prevádzke'],
+	  ['Celoročne', 'Lavičky', 'Deky', 'Sezónna prevádzka'],
 	  ['Priebežne', 'Neznáme destinácie', 'Objavovanie nových miest', 'Otvorené'],
 	])
 	expect(rows[0].querySelector('.mystery-destination')?.textContent).toBe('_ _ _ _ _ _ _ _ _ _')
