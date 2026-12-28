@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { RefObject } from 'react'
 import ChapterHeading from './ChapterHeading'
 
-type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
+type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
 type MemeEntry = {
   id: string
   title: string
@@ -42,6 +42,7 @@ const memes: MemeEntry[] = [
   { id: 'ponor-research', title: 'Ponor – vedecký výskum', icon: '📊', caption: 'Dvaja autisti hľadajú optimálny čas, kedy hrať Ponor.', variant: 'research', size: 'wide', content: { headline: 'Predmet výskumu', lines: ['Vplyv dennej doby na pravdepodobnosť získania Krakena.', '2', 'Najlepšie hrať v strede dňa 👍'] } },
   { id: 'police-escort', title: 'Policajný sprievod', icon: '🚔', caption: 'Kamkoľvek spolu ideme, objaví sa polícia. Jeden z nás je zjavne tajný špión.', variant: 'police', size: 'wide', content: { headline: 'PODOZRIVÁ AKTIVITA', lines: ['NÁHODA? NEMYSLÍM SI.', 'Vyšetrovanie naďalej prebieha.'] } },
   { id: 'taudi', title: 'Taudi', icon: '🚘', caption: 'Keď sa tvoje meno začína na T, ale Audi je Audi.', variant: 'automotive', size: 'wide', content: { options: [{ make: 'Tesla', icon: '💀' }, { make: 'Toyota', icon: '🥺' }, { make: 'Taudi', icon: '❤️' }] } },
+  { id: 'how-much-is-the-fish', title: 'HOW MUCH IS THE FISH 🗣️🐟', icon: '🐟', caption: 'Oficiálny soundtrack štedrej večere 2026', variant: 'fish', size: 'wide' },
   { id: 'i-love-you-more', title: 'I love you more', icon: '❤️', caption: 'Spor, ktorý sa dodnes nepodarilo vyriešiť.', variant: 'resolution', size: 'full', content: { lines: ['Stav k 31.12.2026: Spor naďalej prebieha', 'Predpokladaný termín vyriešenia: Nikdy ❤️'] } },
 ]
 
@@ -69,6 +70,7 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'protest': return <div className='meme-art protest-art'><span className='protest-suitcase' aria-hidden='true'>🧳</span><strong>#JusticeForMilan</strong><span>SPRAVODLIVOSŤ PRE MILANA</span></div>
 	case 'rail': return <div className='meme-art rail-art'>{content?.values?.map(item => <div className='rail-value' key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
 	case 'western': return <div className='meme-art western-art'><span className='western-icons' aria-hidden='true'>🤠</span><blockquote>I have a PLAN.</blockquote></div>
+	case 'fish': return <div className='meme-art fish-art'><span className='fish-speaker' aria-hidden='true'>🗣️</span><strong>HOW MUCH IS THE FISH</strong><span className='fish-emoji' aria-hidden='true'>🐟</span></div>
 	case 'code': return <div className='meme-art code-art'><div className='code-toolbar'><span>● ● ●</span><span>main.cpp</span><b>A</b></div><pre><code><span className='code-comment'>{codeComment}</span>{'\n'}<span className='code-keyword'>{codeStatement?.split(' ')[0]}</span> {codeStatement?.split(' ').slice(1).join(' ')}<i aria-hidden='true' /></code></pre></div>
 	case 'comic': return <div className='meme-art comic-art'><div className='speech-bubble dad-bubble'><span aria-hidden='true'>😤</span>{content?.words?.[0]}</div><div className='speech-bubble teen-bubble'><span aria-hidden='true'>😠</span>{content?.words?.[1]}</div></div>
 	case 'history': return <div className='meme-art history-art'><span className='history-heading'>{content?.headline}</span><strong className='history-year'>{content?.values?.[0]?.value}</strong>{content?.lines?.map(line => <p key={line}>{line}</p>)}<span className='unverified-stamp'>NEOVERENÉ</span></div>

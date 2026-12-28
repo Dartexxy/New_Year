@@ -32,14 +32,14 @@ const releaseNotes: ReleaseNotes = {
     title: 'Nové funkcie',
     icon: 'plus-circle',
     tone: 'mint',
-    items: [{ text: 'Podpora viacdňových návštev' }, { text: 'Spoločné fotografické expedície' }, { text: 'Rozšírený katalóg spoločných výletov' }],
+    items: [{ text: 'Podpora viacdňových návštev' }, { text: 'Spoločné fotografické expedície' }, { text: 'Rozšírený katalóg spoločných výletov' }, { text: 'Podpora mesačných súťaží v chudnutí s dynamicky nastaviteľnými odmenami' }],
   },
   {
     id: 'improvements',
     title: 'Vylepšenia',
     icon: 'trending-up',
     tone: 'mint',
-    items: [{ text: 'Zvýšená frekvencia objatí a pusiniek' }, { text: 'Vylepšená podpora spontánnosti 😛' }, { text: 'Optimalizácia zásob trubičiek' }, { text: 'Rozšírená teplotná kompatibilita pri spoločnom spaní' }],
+    items: [{ text: 'Zvýšená frekvencia objatí a pusiniek' }, { text: 'Vylepšená podpora spontánnosti 😛' }, { text: 'Optimalizácia domáceho prostredia pre podporu dlhodobej prítomnosti druhého používateľa' }, { text: 'Rozšírená teplotná kompatibilita pri spoločnom spaní' }],
   },
   {
     id: 'bug-fixes',

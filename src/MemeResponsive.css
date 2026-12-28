@@ -248,6 +248,41 @@
   text-transform: uppercase;
 }
 
+.variant-fish {
+  --paper: #d8eff0;
+  grid-column: span 2;
+  rotate: .35deg;
+}
+
+.fish-art {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: linear-gradient(145deg, #fff1a8, #72cbd3);
+  border: 2px solid #25878c;
+  text-align: center;
+}
+
+.fish-art strong {
+  max-width: 360px;
+  color: #155d65;
+  font: 1000 clamp(1.05rem, 2.5vw, 1.7rem)/1.1 ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+
+.fish-speaker {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: 2rem;
+}
+
+.fish-emoji {
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  line-height: 1;
+}
+
 .meme-exhibit-card .playing-cards-art {
   min-height: 190px;
   padding-bottom: 38px;

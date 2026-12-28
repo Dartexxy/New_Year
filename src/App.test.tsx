@@ -84,13 +84,13 @@ describe('experience', () => {
 		'Grule vs. švábka', 'Doručiť vs. doučiť', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
 		'Perhaps Cow', 'Garáda vs. Rigol', 'Džaba', 'Pohutor šebe', 'Gorila 007',
 		'#JusticeForMilan', 'Slovenský Shinkansen', 'MANGOES', 'Accidental C++', 'Ocko vs. pubertiačka',
-		'Podozrivá pamäť', 'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'I love you more',
+		'Podozrivá pamäť', 'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'HOW MUCH IS THE FISH 🗣️🐟', 'I love you more',
 	  ])
-	expect(memeCards).toHaveLength(20)
+	expect(memeCards).toHaveLength(21)
 	expect(memeCards.map((card) => ['size-compact', 'size-standard', 'size-wide', 'size-full'].find((size) => card.classList.contains(size)))).toEqual([
 		'size-wide', 'size-standard', 'size-standard', 'size-compact', 'size-standard', 'size-compact',
 		'size-wide', 'size-standard', 'size-standard', 'size-standard', 'size-standard', 'size-wide',
-		'size-compact', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
+		'size-compact', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
 	  ])
 	expect(screen.queryByText('Trubičkový prach')).not.toBeInTheDocument()
 	expect(screen.getByRole('heading', { name: 'Džaba' })).toBeInTheDocument()
@@ -107,6 +107,8 @@ describe('experience', () => {
 	expect(screen.getByText('MIMORIADNA SPRÁVA')).toBeInTheDocument()
 	expect(screen.getByText('1692.')).toBeInTheDocument()
 	expect(screen.getByText('Vplyv dennej doby na pravdepodobnosť získania Krakena.')).toBeInTheDocument()
+	expect(screen.getByText('Oficiálny soundtrack štedrej večere 2026. 😂')).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'HOW MUCH IS THE FISH 🗣️🐟' }).closest('article')).toHaveClass('variant-fish', 'size-wide')
 	expect(screen.getByText('I love you more').closest('article')).toHaveClass('size-full')
 	expect(memeCards.at(-1)).toHaveClass('variant-resolution', 'size-full')
   })
