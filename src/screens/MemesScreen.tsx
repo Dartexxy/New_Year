@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { RefObject } from 'react'
 import ChapterHeading from './ChapterHeading'
 
-type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution'
+type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution' | 'fortune'
 type MemeEntry = {
   id: string
   title: string
@@ -44,6 +44,7 @@ const memes: MemeEntry[] = [
   { id: 'taudi', title: 'Taudi', icon: '🚘', caption: 'Keď sa tvoje meno začína na T, ale Audi je Audi.', variant: 'automotive', size: 'wide', content: { options: [{ make: 'Tesla', icon: '💀' }, { make: 'Toyota', icon: '🥺' }, { make: 'Taudi', icon: '❤️' }] } },
   { id: 'how-much-is-the-fish', title: 'HOW MUCH IS THE FISH 🗣️🐟', icon: '🐟', caption: 'Oficiálny soundtrack štedrej večere 2026', variant: 'fish', size: 'wide' },
   { id: 'i-love-you-more', title: 'I love you more', icon: '❤️', caption: 'Spor, ktorý sa dodnes nepodarilo vyriešiť.', variant: 'resolution', size: 'full', content: { lines: ['Stav k 31.12.2026: Spor naďalej prebieha', 'Predpokladaný termín vyriešenia: Nikdy ❤️'] } },
+  { id: 'misfortune-cookies', title: '(Mis)Fortune Cookies', icon: '🥠', caption: 'Ďalší pokus bol z bezpečnostných dôvodov zakázaný 💀', variant: 'fortune', size: 'standard' },
 ]
 
 type MemesScreenProps = { headingRef: RefObject<HTMLHeadingElement | null> }
@@ -78,6 +79,7 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'police': return <div className='meme-art police-art'><strong>{content?.headline}</strong><div className='police-cars' aria-hidden='true'><span>🚓</span><i/><span>🚗</span></div><b>{content?.lines?.[0]}</b><small>{content?.lines?.[1]}</small></div>
 	case 'automotive': return <div className='meme-art automotive-art'><div className='automotive-options'>{content?.options?.map(option => <div key={option.make} className={`automotive-option${option.make === 'Taudi' ? ' automotive-option-featured' : ''}`}><span>{option.make}</span><b>{option.icon}</b>{option.make === 'Taudi' && <span className='audi-rings' aria-hidden='true'><i/><i/><i/><i/></span>}</div>)}</div></div>
 	case 'resolution': return <div className='meme-art resolution-art'><span className='resolution-seal' aria-hidden='true'>❤️</span>{content?.lines?.map(line => <p key={line}>{line}</p>)}</div>
+	case 'fortune': return <div className='meme-art fortune-art' role='img' aria-label='Rozlomená sušienka šťastia s papierikom s lebkou'><span className='fortune-cookie fortune-cookie-left' aria-hidden='true' /><span className='fortune-cookie fortune-cookie-right' aria-hidden='true' /><span className='fortune-slip' aria-hidden='true'><b>☠</b><i /><i /></span><span className='fortune-crumb fortune-crumb-one' aria-hidden='true' /><span className='fortune-crumb fortune-crumb-two' aria-hidden='true' /></div>
   }
 }
 
