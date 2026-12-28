@@ -241,7 +241,8 @@ describe('experience', () => {
 	  for (let index = 0; index < 9; index++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
 
 	  expect(screen.getByText('09 – NOVÝ ROK')).toBeInTheDocument()
-	  expect(screen.getByRole('heading', { name: 'Šťastný nový rok, Ňufi ❤️' })).toBeInTheDocument()
+	  expect(screen.getByRole('heading', { name: 'Šťastný nový rok, Terezka moja! ❤️' })).toBeInTheDocument()
+	  expect(screen.getByText('Ľúbim Ťa.')).toBeInTheDocument()
 	  expect(screen.getByText('2027')).toBeInTheDocument()
 	  expect(screen.getByText('Náš príbeh pokračuje.')).toBeInTheDocument()
 	  expect(screen.getByRole('button', { name: 'Prehrať odznova' })).toBeInTheDocument()
