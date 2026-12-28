@@ -232,28 +232,22 @@ describe('experience', () => {
 	expect(screen.getByRole('button', { name: 'Ďalej →' })).toBeInTheDocument()
   })
 
-  it('renders the New Year finale and replays the application on request', () => {
+  it('renders the supplied New Year finale and supports leaving and re-entering it', () => {
 	window.HTMLMediaElement.prototype.play = vi.fn().mockResolvedValue(undefined)
-	const canvasContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
-	try {
-	  render(<App />)
-	  fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
-	  for (let index = 0; index < 9; index++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+	render(<App />)
+	fireEvent.click(screen.getByRole('button', { name: 'Poďme na to!' }))
+	for (let index = 0; index < 9; index++) fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
 
-	  expect(screen.getByText('09 – NOVÝ ROK')).toBeInTheDocument()
-	  expect(screen.getByRole('heading', { name: 'Šťastný nový rok, Terezka moja! ❤️' })).toBeInTheDocument()
-	  expect(screen.getByText('Ľúbim Ťa.')).toBeInTheDocument()
-	  expect(screen.getByText('2027')).toBeInTheDocument()
-	  expect(screen.getByText('Náš príbeh pokračuje.')).toBeInTheDocument()
-	  expect(screen.getByRole('button', { name: 'Prehrať odznova' })).toBeInTheDocument()
-	  expect(screen.getByLabelText('Kapitola 10 z 10')).toHaveTextContent('10 / 10')
-	  expect(document.querySelector('.fireworks-canvas')).toHaveAttribute('aria-hidden', 'true')
+	const finale = screen.getByRole('img', { name: /Šťastný nový rok, Ňufi\. Ľúbim Ťa\. 2027/ })
+	expect(finale).toBeInTheDocument()
+	expect(screen.getByLabelText('Kapitola 10 z 10')).toHaveTextContent('10 / 10')
+	expect(screen.getByRole('button', { name: 'Späť na predchádzajúcu kapitolu' })).toBeInTheDocument()
+	expect(document.querySelectorAll('.midnight-2027 canvas')).toHaveLength(1)
 
-	  fireEvent.click(screen.getByRole('button', { name: 'Prehrať odznova' }))
-	  expect(screen.getByRole('heading', { name: '2026' })).toBeInTheDocument()
-	  expect(document.querySelector('.fireworks-canvas')).not.toBeInTheDocument()
-	} finally {
-	  canvasContext.mockRestore()
-	}
+	fireEvent.click(screen.getByRole('button', { name: 'Späť na predchádzajúcu kapitolu' }))
+	expect(screen.getByRole('heading', { name: 'Pre jedinú Ňufinku na svete ❤️' })).toBeInTheDocument()
+	fireEvent.click(screen.getByRole('button', { name: 'Ďalej →' }))
+	expect(screen.getByRole('img', { name: /Šťastný nový rok, Ňufi\. Ľúbim Ťa\. 2027/ })).toBeInTheDocument()
+	expect(document.querySelectorAll('.midnight-2027 canvas')).toHaveLength(1)
   })
 })

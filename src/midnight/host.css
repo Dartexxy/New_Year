@@ -1,0 +1,38 @@
+.experience.screen-9 {
+  position: fixed;
+  inset: 0;
+  min-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.experience.screen-9 .screen-frame {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+.experience.screen-9 .midnight-2027 {
+  height: 100dvh;
+}
+
+.experience.screen-9 .topbar {
+  top: env(safe-area-inset-top);
+}
+
+.finale-back {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  white-space: nowrap;
+}
