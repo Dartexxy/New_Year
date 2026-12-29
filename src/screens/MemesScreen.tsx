@@ -31,6 +31,7 @@ const memes: MemeEntry[] = [
   { id: 'perhaps-cow', title: 'Perhaps Cow', icon: '🐄', caption: 'Perhaps', variant: 'minimal', size: 'compact', image: { src: `${import.meta.env.BASE_URL}photos/perhaps-cow.jpg`, alt: 'Perhaps Cow' } },
   { id: 'garada-priekopa', title: 'Garáda vs. Rigol', icon: '🕳️', caption: 'Jazykovedný spor, ktorý rozdelil Slovensko.', variant: 'debate', size: 'wide', content: { words: ['Garáda', 'Rigol'] } },
   { id: 'dzaba', title: 'Džaba', icon: '🗣️', caption: 'Kedz še chceš ošalic, pridz do Košicoch.', variant: 'vocabulary', size: 'standard' },
+  { id: 'misfortune-cookies', title: '(Mis)Fortune Cookies', icon: '🥠', caption: 'Ďalší pokus bol z bezpečnostných dôvodov zakázaný 💀', variant: 'fortune', size: 'standard' },
   { id: 'pohutor-sebe', title: 'Pohutor šebe', icon: '🗣️', caption: 'Keď má Oravská strana vzťahu iný názor.', variant: 'vocabulary', size: 'standard' },
   { id: 'gorila-007', title: 'Gorila 007', icon: '🦍', caption: 'Špeciálny rušeň', variant: 'spy', size: 'standard', image: { src: `${import.meta.env.BASE_URL}photos/gorilla-007.png`, alt: 'Gorila 007' } },
   { id: 'justice-for-milan', title: '#JusticeForMilan', icon: '🧳', caption: 'Kufor, ktorému boli odobraté doklady.', variant: 'protest', size: 'standard' },
@@ -44,7 +45,6 @@ const memes: MemeEntry[] = [
   { id: 'taudi', title: 'Taudi', icon: '🚘', caption: 'Keď sa tvoje meno začína na T, ale Audi je Audi.', variant: 'automotive', size: 'wide', content: { options: [{ make: 'Tesla', icon: '💀' }, { make: 'Toyota', icon: '🥺' }, { make: 'Taudi', icon: '❤️' }] } },
   { id: 'how-much-is-the-fish', title: 'HOW MUCH IS THE FISH 🗣️🐟', icon: '🐟', caption: 'Oficiálny soundtrack štedrej večere 2026', variant: 'fish', size: 'wide' },
   { id: 'i-love-you-more', title: 'I love you more', icon: '❤️', caption: 'Spor, ktorý sa dodnes nepodarilo vyriešiť.', variant: 'resolution', size: 'full', content: { lines: ['Stav k 31.12.2026: Spor naďalej prebieha', 'Predpokladaný termín vyriešenia: Nikdy ❤️'] } },
-  { id: 'misfortune-cookies', title: '(Mis)Fortune Cookies', icon: '🥠', caption: 'Ďalší pokus bol z bezpečnostných dôvodov zakázaný 💀', variant: 'fortune', size: 'standard' },
 ]
 
 type MemesScreenProps = { headingRef: RefObject<HTMLHeadingElement | null> }
