@@ -7,6 +7,7 @@ import AdventuresScreen from './screens/AdventuresScreen'
 import AwardsScreen from './screens/AwardsScreen'
 import DeparturesScreen from './screens/DeparturesScreen'
 import NewYearFinale from './midnight/NewYearFinale'
+import { preloadFinale } from './midnight/stage'
 import IntroScreen from './screens/IntroScreen'
 import MemesScreen from './screens/MemesScreen'
 import NumbersScreen from './screens/NumbersScreen'
@@ -26,6 +27,7 @@ export default function App(){
  const heading=useRef<HTMLHeadingElement>(null)
  useEffect(()=>{if(audio.current)audio.current.volume=0.8},[])
  useEffect(()=>{if(phase==='active'){window.scrollTo({top:0});if(screen<9)heading.current?.focus({preventScroll:true})}},[screen,phase])
+ useEffect(()=>{if(phase!=='active')return;const timer=window.setTimeout(()=>{void preloadFinale().catch(error=>console.warn('Finale background preload failed; assets will retry on entry.',error))},1200);return()=>window.clearTimeout(timer)},[phase])
  async function start(){setPhase('active');setAudioState('loading');try{await audio.current?.play();setAudioState('playing')}catch{setAudioState('error')}}
  async function toggle(){const el=audio.current;if(!el)return;if(!el.paused){el.pause();setAudioState('paused')}else{setAudioState('loading');try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}
  async function replay(){const el=audio.current;setScreen(0);setPhase('active');if(el){el.currentTime=0;try{await el.play();setAudioState('playing')}catch{setAudioState('error')}}}

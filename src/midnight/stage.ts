@@ -14,18 +14,75 @@ export const rnd = (i: number) => {
   const a = Math.sin(i * 173.75 + 11.03) * 7542.212
   return a - Math.floor(a)
 }
-const load = (src: string) =>
-  new Promise<HTMLImageElement>((ok, fail) => {
-    const img = new Image()
-    img.onload = () => ok(img)
-    img.onerror = () => fail(new Error('Cannot load ' + src))
-    img.src = src
-  })
-export function loadArt() {
-  return Promise.all([load(artUrl), load(tatryUrl), load(panoramaUrl)] as const)
-}
-export type Art = Awaited<ReturnType<typeof loadArt>>
+export type Art = readonly [HTMLImageElement, HTMLImageElement, HTMLImageElement]
 
+const imageCache = new Map<string, Promise<HTMLImageElement>>()
+let artPromise: Promise<Art> | undefined
+
+function load(src: string, priority: 'low' | 'high') {
+  const cached = imageCache.get(src)
+  if (cached) return cached
+  const imagePromise = new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image()
+    let timeout = 0
+    const cleanup = () => {
+      window.clearTimeout(timeout)
+      img.onload = null
+      img.onerror = null
+    }
+    const failed = () => {
+      cleanup()
+      imageCache.delete(src)
+      reject(new Error('Cannot load ' + src))
+    }
+    const decoded = () => {
+      const decoding = typeof img.decode === 'function' ? img.decode() : Promise.resolve()
+      void decoding.then(() => {
+        cleanup()
+        resolve(img)
+      }, failed)
+    }
+    img.decoding = 'async'
+    img.fetchPriority = priority
+    img.onload = decoded
+    img.onerror = failed
+    timeout = window.setTimeout(failed, 15000)
+    img.src = src
+    if (img.complete && img.naturalWidth > 0) decoded()
+  })
+  imageCache.set(src, imagePromise)
+  return imagePromise
+}
+
+async function loadArtWithRetry(): Promise<Art> {
+  let error: unknown
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await Promise.all([load(artUrl, 'high'), load(tatryUrl, 'high'), load(panoramaUrl, 'high')] as const)
+    } catch (reason) {
+      error = reason
+      if (attempt < 2) await new Promise(resolve => window.setTimeout(resolve, 400 * (attempt + 1)))
+    }
+  }
+  throw error instanceof Error ? error : new Error('Unable to load finale artwork')
+}
+
+export function loadArt(): Promise<Art> {
+  if (!artPromise) {
+    artPromise = loadArtWithRetry().catch(error => {
+      artPromise = undefined
+      throw error
+    })
+  }
+  return artPromise
+}
+
+export async function preloadFinale() {
+  const images = Promise.all([load(artUrl, 'low'), load(tatryUrl, 'low'), load(panoramaUrl, 'low')])
+  const font = document.fonts?.load('32px LomnicaPixel', 'Šťastný nový rok, Ňufi. Ľúbim Ťa.')
+    .catch(() => undefined)
+  await Promise.all([images, font])
+}
 // All positions are in backing-store pixels. Art is positioned at foot level.
 export class Stage {
   viewWidth?: number
