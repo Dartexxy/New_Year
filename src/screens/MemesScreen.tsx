@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { RefObject } from 'react'
 import ChapterHeading from './ChapterHeading'
 
-type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution' | 'fortune'
+type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution' | 'fortune' | 'hudak-map' | 'trnava-fountain'
 type MemeEntry = {
   id: string
   title: string
@@ -25,6 +25,7 @@ type MemeEntry = {
 const memes: MemeEntry[] = [
   { id: 'grule-zemiaky-bandurky', title: 'Grule vs. švábka', icon: '🥔', caption: 'Dva regióny, jedna zelenina.', variant: 'linguistic', size: 'wide', content: { words: ['Grule', 'Švábka'] } },
   { id: 'dorucit-doucit', title: 'Doručiť vs. doučiť', icon: '📦', caption: 'Jedno písmenko dokáže zmeniť celý kontext.', variant: 'lesson', size: 'standard', content: { words: ['doručiť', 'doučiť'] } },
+  { id: 'trnavska-fontana', title: 'Trnavská fontána', icon: '⛲', caption: 'Hlavný dôvod mojej potenciálnej kandidatúry na primátora Trnavy. Lebo tá fontána jednoducho patrí do stredu námestia 😂', variant: 'trnava-fountain', size: 'wide' },
   { id: 'capri-sun-gate', title: 'Capri-Sun-gate', icon: '🧃', caption: 'Diplomatická kríza úspešne zažehnaná.', variant: 'incident', size: 'standard', content: { headline: 'OFICIÁLNY ZÁZNAM O INCIDENTE' } },
   { id: 'zolík', title: 'Žolík', icon: '🃏', caption: 'Víťazstvo musí byť zaslúžené.', variant: 'cards', size: 'compact' },
   { id: 'snowball-gate', title: 'Snowball-gate', icon: '❄️', caption: 'Nečakaný útok, ktorý posunul náš vzťah vpred.', variant: 'news', size: 'standard', content: { headline: 'MIMORIADNA SPRÁVA' } },
@@ -44,6 +45,7 @@ const memes: MemeEntry[] = [
   { id: 'police-escort', title: 'Policajný sprievod', icon: '🚔', caption: 'Kamkoľvek spolu ideme, objaví sa polícia. Jeden z nás je zjavne tajný špión.', variant: 'police', size: 'wide', content: { headline: 'PODOZRIVÁ AKTIVITA', lines: ['NÁHODA? NEMYSLÍM SI.', 'Vyšetrovanie naďalej prebieha.'] } },
   { id: 'taudi', title: 'Taudi', icon: '🚘', caption: 'Keď sa tvoje meno začína na T, ale Audi je Audi.', variant: 'automotive', size: 'wide', content: { options: [{ make: 'Tesla', icon: '💀' }, { make: 'Toyota', icon: '🥺' }, { make: 'Taudi', icon: '❤️' }] } },
   { id: 'how-much-is-the-fish', title: 'HOW MUCH IS THE FISH 🗣️🐟', icon: '🐟', caption: 'Oficiálny soundtrack štedrej večere 2026', variant: 'fish', size: 'wide' },
+  { id: 'hudakov-ponor', title: 'Hudákov ponor', icon: '📍', caption: 'Náhodný objav zavŕšený dobrovoľným poskytnutím adresy vrátane PSČ 💀', variant: 'hudak-map', size: 'wide' },
   { id: 'i-love-you-more', title: 'I love you more', icon: '❤️', caption: 'Spor, ktorý sa dodnes nepodarilo vyriešiť.', variant: 'resolution', size: 'full', content: { lines: ['Stav k 31.12.2026: Spor naďalej prebieha', 'Predpokladaný termín vyriešenia: Nikdy ❤️'] } },
 ]
 
@@ -80,6 +82,8 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'automotive': return <div className='meme-art automotive-art'><div className='automotive-options'>{content?.options?.map(option => <div key={option.make} className={`automotive-option${option.make === 'Taudi' ? ' automotive-option-featured' : ''}`}><span>{option.make}</span><b>{option.icon}</b>{option.make === 'Taudi' && <span className='audi-rings' aria-hidden='true'><i/><i/><i/><i/></span>}</div>)}</div></div>
 	case 'resolution': return <div className='meme-art resolution-art'><span className='resolution-seal' aria-hidden='true'>❤️</span>{content?.lines?.map(line => <p key={line}>{line}</p>)}</div>
 	case 'fortune': return <div className='meme-art fortune-art' role='img' aria-label='Rozlomená sušienka šťastia s papierikom s lebkou'><span className='fortune-cookie fortune-cookie-left' aria-hidden='true' /><span className='fortune-cookie fortune-cookie-right' aria-hidden='true' /><span className='fortune-slip' aria-hidden='true'><b>☠</b><i /><i /></span><span className='fortune-crumb fortune-crumb-one' aria-hidden='true' /><span className='fortune-crumb fortune-crumb-two' aria-hidden='true' /></div>
+	case 'hudak-map': return <div className='meme-art hudak-map-art' role='img' aria-label='Schematičná mapa s bodkou a symbolom obálky'><span className='map-road map-road-a' aria-hidden='true'/><span className='map-road map-road-b' aria-hidden='true'/><span className='map-road map-road-c' aria-hidden='true'/><span className='hudak-pin' aria-hidden='true'>📍</span><span className='hudak-label'>Hudákov ponor</span><span className='hudak-envelope' aria-hidden='true'>✉️</span></div>
+	case 'trnava-fountain': return <div className='meme-art trnava-square-art' role='img' aria-label='Námestie s fontánou umiestnenou zreteľne mimo stredu'><span className='square-building square-building-a' aria-hidden='true'/><span className='square-building square-building-b' aria-hidden='true'/><span className='square-building square-building-c' aria-hidden='true'/><span className='offcentre-fountain' aria-hidden='true'><i/><b/><em/></span><span className='wrong-position' aria-hidden='true'>tu je fontána</span></div>
   }
 }
 
