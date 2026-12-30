@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { RefObject } from 'react'
+import trnavskaFontanaSvg from '../assets/trnavska-fontana.svg'
 import ChapterHeading from './ChapterHeading'
 
 type MemeVariant = 'linguistic' | 'lesson' | 'incident' | 'cards' | 'news' | 'minimal' | 'debate' | 'spy' | 'protest' | 'rail' | 'western' | 'fish' | 'code' | 'vocabulary' | 'comic' | 'history' | 'research' | 'police' | 'automotive' | 'resolution' | 'fortune' | 'hudak-map' | 'trnava-fountain'
@@ -83,7 +84,7 @@ function MemeArtwork({ meme }: { meme: MemeEntry }) {
 	case 'resolution': return <div className='meme-art resolution-art'><span className='resolution-seal' aria-hidden='true'>❤️</span>{content?.lines?.map(line => <p key={line}>{line}</p>)}</div>
 	case 'fortune': return <div className='meme-art fortune-art' role='img' aria-label='Rozlomená sušienka šťastia s papierikom s lebkou'><span className='fortune-cookie fortune-cookie-left' aria-hidden='true' /><span className='fortune-cookie fortune-cookie-right' aria-hidden='true' /><span className='fortune-slip' aria-hidden='true'><b>☠</b><i /><i /></span><span className='fortune-crumb fortune-crumb-one' aria-hidden='true' /><span className='fortune-crumb fortune-crumb-two' aria-hidden='true' /></div>
 	case 'hudak-map': return <div className='meme-art hudak-map-art' role='img' aria-label='Schematičná mapa s bodkou a symbolom obálky'><span className='map-road map-road-a' aria-hidden='true'/><span className='map-road map-road-b' aria-hidden='true'/><span className='map-road map-road-c' aria-hidden='true'/><span className='hudak-pin' aria-hidden='true'>📍</span><span className='hudak-label'>Hudákov ponor</span><span className='hudak-envelope' aria-hidden='true'>✉️</span></div>
-	case 'trnava-fountain': return <div className='meme-art trnava-square-art' role='img' aria-label='Námestie s fontánou umiestnenou zreteľne mimo stredu'><span className='square-building square-building-a' aria-hidden='true'/><span className='square-building square-building-b' aria-hidden='true'/><span className='square-building square-building-c' aria-hidden='true'/><span className='offcentre-fountain' aria-hidden='true'><i/><b/><em/></span><span className='wrong-position' aria-hidden='true'>tu je fontána</span></div>
+	case 'trnava-fountain': return <div className='meme-art trnava-square-art'><img src={trnavskaFontanaSvg} alt='Volebný program pre Trnavu. Presunúť fontánu do stredu námestia.' loading='lazy'/></div>
   }
 }
 

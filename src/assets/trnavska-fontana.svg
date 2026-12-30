@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="plan">
+<title id="plan">Volebný program pre Trnavu. Presunúť fontánu do stredu námestia.</title>
+<defs>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0h30" fill="none" stroke="#dac49e" stroke-width="1.5" opacity=".53"/></pattern>
+</defs>
+<rect width="600" height="300" fill="#fff5df"/>
+<rect width="600" height="300" fill="url(#grid)"/>
+<rect x="10" y="10" width="580" height="280" rx="14" fill="none" stroke="#947a57" stroke-width="2" stroke-dasharray="4 4"/>
+<g font-family="monospace" text-anchor="middle" fill="#604e43" font-size="21" letter-spacing="2"><text x="300" y="51">VOLEBNÝ PROGRAM · TRNAVA</text></g>
+<g stroke="#97805d" stroke-width="2" stroke-dasharray="7 7" opacity=".65"><path d="M42 150H558M300 69V235"/></g>
+<g fill="none" stroke="#c54437" stroke-linecap="round">
+<ellipse cx="300" cy="150" rx="65" ry="25" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="m287 141 26 18m0-18-26 18" stroke-width="6"/>
+<path d="M433 120Q387 73 334 113l6-19m-6 19 21 2" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g transform="translate(486 150)">
+<ellipse cy="15" rx="69" ry="23" fill="#ba9563" opacity=".26"/>
+<path fill="#b9946c" d="M-65 0v11a65 23 0 0 0 130 0V0Z"/>
+<ellipse rx="65" ry="23" fill="#7acee0" stroke="#dfbd87" stroke-width="8"/>
+<path fill="#ae855e" d="M-10-33h20Q8-9 24 0Q0 11-24 0q16-10 14-33"/>
+<path fill="#cb9e65" d="M-35-43a35 22 0 0 0 70 0Z"/>
+<ellipse cy="-43" rx="35" ry="8" fill="#8ae3ed" stroke="#e4bc83" stroke-width="5"/>
+<g stroke="#40aec7" fill="none" stroke-width="6" stroke-linecap="round"><path d="M0-45v-43M0-46q-14-41-34-19M0-46q14-41 34-19M-28-42q-15-1-15 33m71-33q15-1 15 33"/></g>
+<path stroke="#fff9dc" stroke-width="4" stroke-linecap="round" d="M-46 6l12 3m66-1 9-2"/>
+</g>
+<g transform="translate(141 146) rotate(-7)" fill="#c54437"><rect x="-78" y="-29" width="156" height="58" rx="6" stroke="#c54437" stroke-width="4" fill="#fff4dd"/><text y="11" font-family="sans-serif" font-weight="bold" font-size="32" text-anchor="middle">BOD 01</text></g>
+<text x="300" y="254" font-family="sans-serif" font-weight="bold" font-size="30" fill="#382e30" text-anchor="middle">Fontána do stredu!</text>
+</svg>

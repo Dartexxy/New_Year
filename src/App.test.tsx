@@ -66,8 +66,10 @@ describe('experience', () => {
 	expect(screen.getByText('Miesto mnohých lúčení, ale aj nášho prvého bozku. ❤️')).toBeInTheDocument()
 	expect(screen.getByText('Krásny výhľad na Mondi SCP. Must see atrakcia. 😄')).toBeInTheDocument()
 	expect(screen.getByText('Spoločné sledovanie vlakov pri viadukte.')).toBeInTheDocument()
-	expect(screen.getByText('Zimný piknik s výhľadom na Tatry, pečivko, chocy milk, túlenie sa pod dekami a jeden voľne pobehujúci zlatý retriever. 🥰')).toBeInTheDocument()
-	expect(document.querySelector('.liptov-illustration')).toHaveAttribute('aria-label', 'Útulný zimný piknik pod dreveným prístreškom pri Vysokých Tatrách')
+	expect(screen.getByText('Zimný piknik s výhľadom na Tatry, pečivko, mliečko, vietor, túlenie sa pod dekami a jeden voľne pobehujúci zlatý retriever. 🥰')).toBeInTheDocument()
+	const liptovImage = screen.getByRole('img', { name: 'Spolu pod dekou s výhľadom na Tatry a Bailey v snehu' })
+	expect(liptovImage).toBeInTheDocument()
+	expect(liptovImage).toHaveAttribute('src')
 	expect(document.querySelector('.memory-card-final')).toBeInTheDocument()
 	expect(document.querySelector('.memory-card-final')).toHaveClass('memory-card-final')
 	expect(screen.getByText('✨ Posledné dobrodružstvo roka 2026')).toBeInTheDocument()
@@ -86,21 +88,24 @@ describe('experience', () => {
 	expect(document.querySelector('.meme-intro')).toBeInTheDocument()
 	const memeCards = Array.from(document.querySelectorAll<HTMLElement>('.meme-exhibit-card'))
 	expect(memeCards.map((card) => card.querySelector('.meme-card-heading h2')?.textContent)).toEqual([
-		'Grule vs. švábka', 'Doručiť vs. doučiť', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
+		'Grule vs. švábka', 'Doručiť vs. doučiť', 'Trnavská fontána', 'Capri-Sun-gate', 'Žolík', 'Snowball-gate',
 		'Perhaps Cow', 'Garáda vs. Rigol', 'Džaba', '(Mis)Fortune Cookies', 'Pohutor šebe', 'Gorila 007',
 		'#JusticeForMilan', 'Slovenský Shinkansen', 'MANGOES', 'Accidental C++', 'Ocko vs. pubertiačka',
-		'Podozrivá pamäť', 'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'HOW MUCH IS THE FISH 🗣️🐟', 'I love you more', 'Hudákov ponor', 'Trnavská fontána',
+		'Podozrivá pamäť', 'Ponor – vedecký výskum', 'Policajný sprievod', 'Taudi', 'HOW MUCH IS THE FISH 🗣️🐟', 'Hudákov ponor', 'I love you more',
 	  ])
 	  expect(memeCards).toHaveLength(24)
 	expect(memeCards.map((card) => ['size-compact', 'size-standard', 'size-wide', 'size-full'].find((size) => card.classList.contains(size)))).toEqual([
-	  'size-wide', 'size-standard', 'size-standard', 'size-compact', 'size-standard', 'size-compact',
-	  'size-wide', 'size-standard', 'size-standard', 'size-standard', 'size-standard', 'size-standard',
-	  'size-wide', 'size-compact', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full', 'size-wide', 'size-wide',
+	  'size-wide', 'size-standard', 'size-wide', 'size-standard', 'size-compact', 'size-standard',
+	  'size-compact', 'size-wide', 'size-standard', 'size-standard', 'size-standard', 'size-standard',
+	  'size-standard', 'size-wide', 'size-compact', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-wide', 'size-full',
 	])
 	  expect(memeCards.at(-2)).toHaveClass('variant-hudak-map', 'size-wide')
-	  expect(memeCards.at(-1)).toHaveClass('variant-trnava-fountain', 'size-wide')
-	  expect(screen.getByText('Pokus o stalking úspešne zavŕšený dobrovoľným poskytnutím adresy vrátane PSČ. 💀')).toBeInTheDocument()
-	  expect(screen.getByText('Hlavný dôvod mojej potenciálnej kandidatúry na primátora Trnavy. Lebo tá fontána jednoducho patrí do stredu námestia. 😂')).toBeInTheDocument()
+	  expect(memeCards.at(-1)).toHaveClass('variant-resolution', 'size-full')
+	  const trnavaImage = screen.getByRole('img', { name: 'Volebný program pre Trnavu. Presunúť fontánu do stredu námestia.' })
+	  expect(trnavaImage).toBeInTheDocument()
+	  expect(trnavaImage).toHaveAttribute('src')
+	  expect(screen.getByText('Náhodný objav zavŕšený dobrovoľným poskytnutím adresy vrátane PSČ 💀')).toBeInTheDocument()
+	  expect(screen.getByText('Hlavný dôvod mojej potenciálnej kandidatúry na primátora Trnavy. Lebo tá fontána jednoducho patrí do stredu námestia 😂')).toBeInTheDocument()
 	  expect(screen.getByText('Ďalší pokus bol z bezpečnostných dôvodov zakázaný 💀')).toBeInTheDocument()
 	  expect(document.querySelector('.fortune-art')).toHaveAttribute('aria-label', 'Rozlomená sušienka šťastia s papierikom s lebkou')
 	  expect(document.querySelectorAll('.fortune-slip i')).toHaveLength(2)
@@ -123,7 +128,7 @@ describe('experience', () => {
 	expect(screen.getByRole('heading', { name: 'HOW MUCH IS THE FISH 🗣️🐟' }).closest('article')).toHaveClass('variant-fish', 'size-wide')
 	expect(screen.getByText('I love you more').closest('article')).toHaveClass('size-full')
 	expect(memeCards.at(-2)).toHaveClass('variant-hudak-map', 'size-wide')
-	expect(memeCards.at(-1)).toHaveClass('variant-trnava-fountain', 'size-wide')
+	expect(memeCards.at(-1)).toHaveClass('variant-resolution', 'size-full')
   })
 
   it('continues navigation when playback rejects', async () => {

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="picnic">
+<title id="picnic">Spolu pod dekou s výhľadom na Tatry a Bailey v snehu</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#acd9e4"/><stop offset=".55" stop-color="#fff3d4"/></linearGradient>
+<pattern id="plaid" width="41" height="41" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect width="41" height="41" fill="#c96050"/><path stroke="#843e41" opacity=".36" stroke-width="12" d="M7 0v41M0 7h41"/><path stroke="#ffe0a6" stroke-width="3" d="M26 0v41M0 26h41"/></pattern>
+<g id="tree" fill="#477877"><path d="M-3 0v-12h6V0M0-77l-17 37h7l-14 29h48L10-40h7Z"/><path fill="#f3fbf9" d="M0-77l-13 29 13-6 13 6Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v300H0z"/>
+<circle cx="451" cy="79" r="44" fill="#fff5ce"/>
+<path fill="#88aaba" d="M0 135 99 60l98 81L333 66l47 28 28-17 54 38 72-52 66 44v96H0Z"/>
+<path fill="#fffdf3" d="M249 105 333 66l47 28 28-17 43 31-43-13-33 20-30-28-13 8-10-19ZM489 96l45-33 51 35-48-15-9 10-9-6Z"/>
+<path fill="#669498" d="M0 116q110-15 245 28t355-26v95H0Z"/>
+<use href="#tree" transform="translate(36 191) scale(1.4)"/><use href="#tree" transform="translate(77 196)"/><use href="#tree" transform="translate(548 184) scale(1.2)"/><use href="#tree" transform="translate(591 187) scale(1.7)"/>
+<path fill="#eef8f7" d="M0 172Q155 157 320 180T600 158v142H0Z"/>
+<path fill="#dbecef" d="M0 215q207 72 600-9v94H0Z"/>
+<g fill="#b9d1d6"><ellipse cx="204" cy="265" rx="173" ry="12"/><ellipse cx="465" cy="262" rx="82" ry="7"/></g>
+<!-- Open timber shelter -->
+<path fill="#855038" d="M69 94h22v171H69zm249 0h22v171h-22zM52 80h304v21H52z"/>
+<path fill="#bc7946" d="M70 101h12v163H70zm249 0h12v163h-12zM44 80 204 9l160 71v11H44Z"/>
+<path fill="#925534" d="m99 77 105-48 105 48Z"/>
+<path stroke="#fff9ef" stroke-linejoin="round" stroke-linecap="round" stroke-width="12" fill="none" d="M41 78 204 9l163 69"/>
+<path fill="#784931" d="M108 224h15v42h-15zm119 0h15v42h-15zm56-34h15v75h-15z"/>
+<rect x="208" y="185" width="110" height="13" rx="4" fill="#b67846"/>
+<path fill="#a66445" d="M280 150h23v35h-23z"/><path fill="#fffaf0" d="M280 150l6-9h12l5 9zm0 9h23v16h-23z"/><path stroke="#815442" stroke-width="4" fill="none" d="M294 142v-10l10-4"/>
+<rect x="237" y="167" width="37" height="18" rx="9" fill="#eda746"/><path stroke="#ffdf94" stroke-width="4" d="m246 168 5 8m5-8 5 8"/>
+<rect x="97" y="220" width="155" height="13" rx="4" fill="#b67742"/>
+<!-- Heads touching -->
+<path fill="#302c35" d="M112 187v-20q0-24 34-24t35 44Z"/>
+<path fill="#86bfdc" d="M163 187q0-43 35-43t37 43Z"/>
+<path fill="#51372d" d="M128 150q-13-8-7-25l-6-4 12-4-3-7 12 1q26-16 37 8l-1 29Z"/>
+<path fill="#704030" d="M158 166q12-13 9-30c-4-34 46-38 49-6q1 23 11 35Z"/>
+<path fill="url(#plaid)" stroke="#974340" stroke-width="3" d="M105 228v-52q0-20 23-19 46 16 81 0 27-5 32 19l5 52q-36 11-68-1-40 11-73 1Z"/>
+<path fill="#803f28" d="M169 134q7 25-2 42 13-1 17-11l1 11q25-2 31-18l-3-25Z"/>
+<path transform="translate(87 35)" fill="#ee5353" d="M172 99c-29-17-6-30 0-18 7-12 29 1 0 18Z"/>
+<!-- Bailey -->
+<g fill="#e7a24a" stroke-linecap="round">
+<path d="M449 213q-28-10-44-35 3 35 41 46" stroke="#df9138" stroke-width="6"/>
+<path d="m450 226-34 18m70-25 34 19" stroke="#be742c" stroke-width="13"/>
+<rect x="433" y="198" width="70" height="37" rx="18"/>
+<path d="m454 221-15 26-11 1m55-26 25 20h8" stroke="#e7a24a" stroke-width="14" fill="none"/>
+<path d="m478 195 24 11" stroke="#252532" stroke-width="9"/>
+<path fill="#f8bd5e" d="M478 189q-3-29 21-29 15 0 19 14l16 2q2 25-30 26Z"/>
+<path fill="#bd712b" d="M489 164q-8 34-30 22-8-10 30-22Z"/>
+<circle cx="507" cy="174" r="3.5" fill="#38272a"/><circle cx="533" cy="178" r="5" fill="#38272a"/>
+<path stroke="#ed7467" stroke-width="8" d="m522 194 3 9"/><path d="M510 189q5 9 18 2" fill="none" stroke="#523333" stroke-width="3"/>
+</g></svg>
